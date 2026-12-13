@@ -1,126 +1,70 @@
-# Finance Lab — Sécurisation d'une API financière
+# Finance Lab — Audit et sécurisation d'une API financière
 
-## Présentation
+Projet pédagogique de **développement sécurisé et de cybersécurité**, consacré à l'audit et au renforcement d'une API financière en Python. L'objectif est de mettre en pratique une démarche complète : analyse des risques, correction du code, validation des mesures de protection et documentation.
 
-Finance Lab est un projet pédagogique de cybersécurité visant à auditer et renforcer la sécurité d'une API REST de gestion financière.
+**Statut : dépôt en cours de constitution.** Le code actuellement publié couvre une partie de la configuration et de l'accès aux données. L'API complète et ses livrables de validation ne sont pas encore disponibles dans ce dépôt.
 
-L'application permet de gérer des utilisateurs, des clients, des comptes bancaires fictifs et des transactions.
+## Périmètre fonctionnel
 
-**Statut : projet en cours de sécurisation.**
+- Gestion des utilisateurs et des clients fictifs.
+- Consultation des comptes et historique des transactions.
+- Gestion des opérations de virement dans un environnement de démonstration.
 
-L'API initiale comporte volontairement plusieurs vulnérabilités étudiées dans un laboratoire isolé. Elle n'est pas destinée à un environnement de production.
+## Démarche de sécurisation
 
-## Objectifs du projet
-
-- Auditer les vulnérabilités de l'API existante.
-- Prévenir les injections SQL.
-- Sécuriser le stockage des mots de passe.
-- Implémenter une authentification JWT.
-- Appliquer un contrôle d'accès par rôles : lecteur, gestionnaire et administrateur.
-- Protéger les données sensibles, notamment les IBAN.
-- Valider les données saisies.
-- Sécuriser les opérations de virement.
-- Renforcer les permissions MariaDB et la gestion des erreurs.
-- Vérifier les corrections avec des tests fonctionnels et de sécurité.
-
-## Technologies utilisées
-
-| Domaine | Technologies |
+| Axe | Objectif |
 | --- | --- |
-| Langage | Python |
-| API REST | FastAPI |
-| Base de données | MariaDB |
-| Connexion SQL | PyMySQL |
-| Authentification cible | JWT |
-| Tests | Swagger UI, Postman |
-| Versionnement | Git, GitHub |
-| Environnement | Kali Linux |
+| Analyse des risques | Identifier, qualifier et prioriser les constats d'audit |
+| Configuration et données | Externaliser les paramètres sensibles et contrôler les accès aux données |
+| Authentification et autorisation | Protéger les identités et appliquer les droits selon les rôles |
+| Validation et protection des données | Renforcer les contrôles métier et la confidentialité |
+| Qualité logicielle | Tester les comportements attendus, les refus et les régressions |
+| Traçabilité | Documenter les changements, leurs validations et les limites du périmètre |
 
-## Avancement de la sécurisation
+## Technologies
 
-| Correction | État |
+**Python · FastAPI · MariaDB · PyMySQL · Postman · Swagger UI · Git/GitHub · Kali Linux**
+
+L'authentification JWT et le contrôle d'accès par rôles font partie du périmètre cible.
+
+## Structure du dépôt
+
+| Fichier | Rôle |
 | --- | --- |
-| Externalisation des identifiants de connexion | Réalisée |
-| Désactivation du mode debug | Réalisée |
-| Paramétrage des requêtes SQL | Implémenté, tests à compléter |
-| Hachage sécurisé des mots de passe | À réaliser |
-| Authentification JWT | À réaliser |
-| Autorisations selon les rôles | À réaliser |
-| Validation des entrées | À réaliser |
-| Masquage des IBAN | À réaliser |
-| Sécurisation des virements | À réaliser |
-| Gestion sécurisée des erreurs et du CORS | À réaliser |
-| Permissions SQL à privilèges minimaux | À réaliser |
+| `config.py` | Configuration applicative et connexion à la base |
+| `depot.py` | Couche d'accès aux données et opérations métier |
+| `requirements.txt` | Dépendances Python |
+| `.gitignore` | Règles d'exclusion des fichiers locaux |
 
-## Structure du projet
+Les fichiers d'exécution de l'API et les scripts SQL doivent être intégrés pour permettre une démonstration complète.
 
-Le dépôt est complété progressivement.
-
-```text
-finance-lab/
-├── .gitignore
-├── config.py
-├── depot.py
-├── requirements.txt
-└── README.md
-```
-
-D'autres fichiers, notamment `main.py`, `db.py` et les scripts SQL, seront intégrés après vérification.
-
-## Installation locale
-
-Créer et activer un environnement virtuel :
+## Préparation de l'environnement local
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate
 ```
 
-Installer les dépendances :
+Activer l'environnement virtuel, puis installer les dépendances :
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-Configurer localement les variables d'environnement nécessaires à la connexion MariaDB :
+Configurer les variables d'environnement MariaDB uniquement sur la machine locale. Utiliser des comptes de test, des données fictives et une base dédiée au laboratoire. Le démarrage complet de l'API nécessite les fichiers applicatifs restant à publier.
 
-- `DB_HOST`
-- `DB_PORT`
-- `DB_NAME`
-- `DB_USER`
-- `DB_PASSWORD`
+## Livrables et validation
 
-Le fichier `.env` ne doit jamais être publié sur GitHub.
+- Documentation d'audit et recommandations de sécurité.
+- Code et configuration durcis.
+- Collection de tests fonctionnels et de sécurité.
+- Journal des corrections et rapport de validation.
 
-Lorsque les fichiers applicatifs et la base de données fictive seront disponibles, démarrer l'API :
+Ces éléments font partie du projet de formation. Leur présence et leur exécution ne sont pas attestées par le contenu actuellement publié ; aucun taux de réussite n'est donc annoncé ici.
 
-```bash
-uvicorn main:app --host 127.0.0.1 --port 8000
-```
+## Projet complémentaire
 
-Documentation Swagger :
-
-`http://127.0.0.1:8000/docs`
-
-## Tests et livrables
-
-Les livrables prévus comprennent :
-
-- Le code source sécurisé.
-- Un script SQL de gestion des permissions.
-- Une collection Postman de tests autorisés et refusés.
-- Un rapport d'audit des vulnérabilités.
-- Un journal des erreurs et corrections.
-- Une description de pull request en anglais.
-
-## Avertissement de sécurité
-
-Ce projet est réservé à un usage pédagogique dans un laboratoire isolé, avec des données exclusivement fictives.
-
-L'application n'est pas encore entièrement sécurisée. Elle ne doit pas être exposée publiquement ni utilisée avec des données bancaires réelles.
+[Client financier Python](https://github.com/abdoubadev/client-financier-python) — développement d'une application financière, API REST et tests unitaires des indicateurs.
 
 ## Auteur
 
-**abdoubadev**
-
-Projet réalisé dans le cadre d'une formation en développement et cybersécurité.
+**Abdou BA** — Télécommunications, développement Python, automatisation QA et cybersécurité.
