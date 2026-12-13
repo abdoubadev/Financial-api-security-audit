@@ -6,7 +6,7 @@ Projet pédagogique de **développement sécurisé et de cybersécurité**, cons
 
 ## Rapport de projet
 
-📄 [Consulter le rapport d'audit de sécurité – édition publique (PDF, 33 pages)](docs/rapport-audit-securite-api.pdf)
+📄 [Consulter le rapport d'audit de sécurité – édition publique](docs/rapport-audit-securite-api.pdf)
 
 Résultats consignés dans le rapport de formation : **20 requêtes exécutées, 27 assertions et aucun échec** (Postman via Newman, sur le périmètre testé).
 
