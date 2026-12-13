@@ -2,11 +2,11 @@
 
 Projet pédagogique de **développement sécurisé et de cybersécurité**, consacré à l'audit et au renforcement d'une API financière en Python. L'objectif est de mettre en pratique une démarche complète : analyse des risques, correction du code, validation des mesures de protection et documentation.
 
-**Statut : dépôt en cours de constitution.** Le code actuellement publié couvre une partie de la configuration et de l'accès aux données. Une synthèse publique du rapport est disponible ci-dessous ; l'API complète et sa collection de tests ne sont pas encore publiées.
+**Statut : dépôt en cours de constitution.** Le code actuellement publié couvre une partie de la configuration et de l'accès aux données. Une édition publique du rapport est disponible ci-dessous ; l'API complète et sa collection de tests ne sont pas encore publiées.
 
 ## Rapport de projet
 
-📄 [Consulter la synthèse de l'audit de sécurité (PDF)](docs/rapport-audit-securite-api.pdf)
+📄 [Consulter le rapport d'audit de sécurité – édition publique (PDF, 9 pages)](docs/rapport-audit-securite-api.pdf)
 
 Résultats consignés dans le rapport de formation : **20 requêtes exécutées, 27 assertions et aucun échec** (Postman via Newman, sur le périmètre testé).
 
@@ -65,7 +65,7 @@ Configurer les variables d'environnement MariaDB uniquement sur la machine local
 - Collection de tests fonctionnels et de sécurité.
 - Journal des corrections et rapport de validation.
 
-La synthèse présente les résultats documentés dans le rapport de formation. Les tests ne sont pas reproductibles à partir des seuls fichiers actuellement publiés et ces résultats ne garantissent pas la sécurité globale de l'API.
+L'édition publique présente les résultats documentés dans le rapport de formation. Les tests ne sont pas reproductibles à partir des seuls fichiers actuellement publiés et ces résultats ne garantissent pas la sécurité globale de l'API.
 
 ## Projet complémentaire
 
